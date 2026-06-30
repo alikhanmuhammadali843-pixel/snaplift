@@ -1,0 +1,21 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "outputDirectory": ".next",
+  "functions": {
+    "api/render/route.ts": {
+      "memory": 1024,
+      "maxDuration": 30
+    },
+    "api/upload/route.ts": {
+      "memory": 512,
+      "maxDuration": 30
+    },
+    "api/export/[id]/route.ts": {
+      "memory": 256,
+      "maxDuration": 10
+    }
+  }
+}

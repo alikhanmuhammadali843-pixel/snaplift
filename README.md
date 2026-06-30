@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SnapLift — Extract Text from Screenshots
+
+Free online OCR tool. Upload up to 6 screenshots, extract English text, copy, share (WhatsApp / LinkedIn / Gmail), or export as PDF.
+
+Built with **Next.js 16**, **Supabase**, and **Tesseract.js**.
+
+## Features
+
+- Upload PNG, JPG, or WebP images (up to 10 MB each)
+- OCR extraction via Tesseract.js (runs in-browser, no external API)
+- Merge or separate extraction modes
+- Multiple output formats: plain text, paragraph, preserve lines, bullet list
+- One-click copy, WhatsApp / LinkedIn / Gmail sharing
+- PDF export (client-side via jsPDF)
+- Admin panel with dashboard, image library, and website content editor
+- Dark mode support
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router, Turbopack) |
+| Database / Storage | Supabase (Postgres + Storage, with JSON file fallback) |
+| OCR | Tesseract.js |
+| Auth | HMAC-signed session cookies, scrypt password hashing |
+| Styling | Tailwind CSS v4 |
+| Fonts | Geist (Vercel) |
+| Deployment | Vercel |
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local  # fill in your Supabase + admin credentials
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key |
+| `ADMIN_EMAIL` | Fixed admin email for login |
+| `ADMIN_PASSWORD` | Fixed admin password (hashed at runtime via scrypt) |
+| `ADMIN_SECRET` | HMAC signing secret for session tokens |
+| `NEXT_PUBLIC_SITE_URL` | Production site URL for OG metadata |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | (Optional) Google OAuth client ID for Gmail sharing |
 
-## Learn More
+## Admin Panel
 
-To learn more about Next.js, take a look at the following resources:
+Login at `/admin/login` with the credentials set in environment variables.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Dashboard** — upload/extraction statistics, recent activity
+- **Image Library** — search, paginate, view, and delete uploads
+- **Website Content** — edit homepage text, feature cards, and footer info
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+Deploy to Vercel:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set all environment variables in your Vercel project dashboard.
